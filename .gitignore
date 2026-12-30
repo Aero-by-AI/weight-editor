@@ -1,0 +1,14 @@
+__pycache__/
+venv/
+*.gguf
+*.tmp
+diario.jsonl
+ensaio_em_curso.json
+persistent_edits/
+edicoes/
+conceitos/
+exports/
+restore_check/
+agent_sandbox/
+lib/
+*.npz
