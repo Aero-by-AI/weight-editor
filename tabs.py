@@ -1,4 +1,4 @@
-# Part of live-weights (5d0d551), cut to what this tool uses. https://github.com/Aero-by-AI/live-weights
+# Part of live-weights (f93964b), cut to what this tool uses. https://github.com/Aero-by-AI/live-weights
 import hashlib
 import json
 import os

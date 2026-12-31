@@ -378,6 +378,23 @@ class VerificarRestauracao(teste_unificacao_Base):
     def edita(self, t=T, v=3):
         srv.executa('op', {'t': t, 'op': 'escala', 'v': v, 'alcance': 'tensor'})
 
+    def test_referencia_recusa_tensor_tocado_ilegivel(self):
+        self.edita()
+        srv.executa('restaurar', {'t': 'tudo'})
+        with patch.object(pv, 'difere', side_effect=OSError('unreadable')), patch.object(srv, '_restauro_mede', return_value=[]) as medir:
+            self.recusa(lambda: srv.executa('restauro_referencia', {}), 'could not be checked', 'was not saved')
+            medir.assert_not_called()
+        self.assertFalse(os.path.exists(srv.RESTAURO))
+
+    def test_coluna_fora_da_linha_nao_grava(self):
+        """A column past the end of the row is another row's number: it is refused, and nothing is written or claimed."""
+        largura, antes = self.s.tensores[T]['dims'][0], bytes(self.s.mem.b)
+        for coluna in (-1, largura):
+            self.recusa(lambda: srv.executa('por', {'t': T, 'linha': 1, 'coluna': coluna, 'valor': 3}), f'column ranges from 0 to {largura - 1}')
+            self.assertEqual((bytes(self.s.mem.b), self.s.est['editados']), (antes, {}))
+        srv.executa('por', {'t': T, 'linha': 1, 'coluna': largura - 1, 'valor': 3})
+        self.assertNotEqual(bytes(self.s.mem.b), antes)
+
     def test_sem_edicao_e_sem_referencia_nao_aprova(self):
         r = self.ve()
         self.assertEqual(self.tres(r), ('sem evidencia', 'sem evidencia', 'falhou' if not os.path.exists(self.s.arq_estado) else 'ok'))
