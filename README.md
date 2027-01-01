@@ -15,6 +15,14 @@
 
 <p align="center"><sub>Qwen3-4B on llama-server, on the processor.</sub></p>
 
+<a id="about-the-method"></a>
+
+## About the method: exploratory experimentation
+
+The studies and tests in this repository are done by *exploratory experimentation*: they start from an initial concept, not from ready-made theory, and follow what the experiments show. You cannot reach a completely new place with a manual that already tells you what the road is like and how it works.
+
+So you will find fanciful names and analogies inside scientific parts, sometimes for things that already have a technical name. The name shows how the idea was explored. What supports each result is the measurements, controls and limits written next to it.
+
 ## What you can do
 
 - **Read** any tensor as numbers or as an image, straight from the memory of the engine.
